@@ -5,7 +5,6 @@ const toggleKbdBtn = document.getElementById('toggle-keyboard');
 const virtualKbd = document.getElementById('virtual-kbd');
 const kbdKeys = document.getElementById('kbd-keys');
 const toggleVisBtn = document.getElementById('toggle-password-vis');
-const destinationSelect = document.getElementById('destination');
 
 function showDemoMessage(text) {
   message.textContent = text;
@@ -61,9 +60,12 @@ toggleVisBtn.addEventListener('click', () => {
 // Deliberately do not read, store, log, or transmit entered credential values.
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  const target = destinationSelect.value;
-  showDemoMessage(`Opening demo "${target}" view...`);
+  message.textContent = '';
   window.location.href = 'dashboard.html';
+});
+
+window.addEventListener('pageshow', () => {
+  message.textContent = '';
 });
 
 document.getElementById('get-login-link').addEventListener('click', (event) => {
