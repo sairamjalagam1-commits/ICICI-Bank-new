@@ -839,3 +839,50 @@ body {
     grid-template-columns: 1fr;
   }
 }
+/* =====================================
+   NOC PENDING LEFT TO RIGHT SCROLLING
+===================================== */
+
+.noc-marquee {
+    width: 100%;
+    height: 45px;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-bottom: 15px;
+}
+
+.noc-marquee span {
+    position: absolute;
+    top: 50%;
+    left: -100%;
+
+    transform: translateY(-50%);
+
+    color: #e74c3c;
+    font-size: 32px;
+    font-weight: 500;
+
+    animation: noc-scroll 10s linear infinite;
+}
+
+/* LEFT TO RIGHT ANIMATION */
+
+@keyframes noc-scroll {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .noc-marquee span {
+        animation: none;
+        left: 0;
+    }
+}
